@@ -1,9 +1,8 @@
-# Functions:
-
+# Functions 
+mainloop:
 
 
 # Variables
-
 
 # Arrays
 
