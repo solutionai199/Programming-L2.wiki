@@ -78,9 +78,9 @@
 **drawText:** <br>
 //function for enabling drawing text on canvas (x,y,t,f,c,d) <br>
 **drawPlayer:** <br>
-//draws the players dimensions onto canvas including it's sprite image, (src,x,y,w,h)
+//draws the players dimensions onto canvas including it's sprite image, (src,x,y,w,h) <br>
 **drawPlayer2:** <br>
-//same as player 1
+//same as player 1 <br>
 **drawBot:** <br>
 //again, same as above <br>
 **drawGround:** <br>
