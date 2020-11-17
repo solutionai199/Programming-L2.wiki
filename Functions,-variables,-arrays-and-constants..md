@@ -90,16 +90,6 @@
 **drawImage:** <br>
 //draws the images onto canvas (src,x,y,w,h) <br>
 
-
-
-
-
-
-
-
-
-
-
 # Variables
 
         //physics
@@ -158,7 +148,6 @@
         var twoPlayer = false;
         var gameFinished = false;
         var startGame = false;
-
         var count = -1;
         var score1 = 0;
         var score2 = 0;
@@ -170,14 +159,11 @@
         var reset = false;
         var resetCount = 50;
         var endGameCount = 110;
-        
         var goldenGoal = false;
         var twoBalls = false;
         var firstToSeven = true;
         var timed = false;
         var regular = true;
-        //        var bigGoal = false;
-        //        var smallGoal = false;
         var easy = true;
         var hard = false;
 
@@ -191,12 +177,10 @@
         //for the username function
 
         var nameBoxClicked = false;
-        
         var backSpaceContainer;
         var attempt = 1;
         var shiftKeyPressed = false;
         
-
 # Arrays
 
         //player 1
