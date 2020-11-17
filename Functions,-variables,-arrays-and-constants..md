@@ -102,6 +102,149 @@
 
 # Variables
 
+        //physics
+        var gravity = 0.1;
+        var gravity2 = 0.1;
+        var bounce = 0.6;
+        var friction = 0.1;
+        var jumpForce = -30;
+        var jumping = false;
+        var jumping2 = false;
+        var kickspeed = 4.5;
+        var normalSpeed = 3.5;
+        var stacking = false;
+        var stacking2 = false;
+        var pushingRight = false;
+        var pushingLeft = false
+        var pushing2Left = false;
+        var pushing2Right = false;
+        var stopped = false
+        var p1LW = false;
+        var p1RW = false;
+        var p2LW = false;
+        var p2RW = false;
+        var temp1 = false;
+        var temp2 = false;
+        var minBallXspeed = 1.5;
+
+        //ground variables
+        var groundYpos = 0;
+        var groundXpos = 0;
+        var groundWidth = 0;
+        var groundLength = 0;
+
+        //controls for players
+
+        //player 1
+        var aKeyPressed = false;
+        var dKeyPressed = false;
+        var wKeyPressed = false;
+        var sKeyPressed = false;
+
+        //player 2
+        var leftKeyPressed = false;
+        var rightKeyPressed = false;
+        var upKeyPressed = false;
+        var downKeyPressed = false;
+
+        //game variables
+        var mouseX, mouseY;
+        var mouseDown = 0;
+        var startingPos = true;
+        var startingPos2 = true;
+        var startingPos3 = true;
+        var gameStart = false;
+        var singlePlayer = false;
+        var twoPlayer = false;
+        var gameFinished = false;
+        var startGame = false;
+
+        var count = -1;
+        var score1 = 0;
+        var score2 = 0;
+        var leftGoalScored = false;
+        var rightGoalScored = false;
+        var goalScored = false;
+        var goalScored2 = false;
+        var startRestartCount = false;
+        var reset = false;
+        var resetCount = 50;
+        var endGameCount = 110;
+        
+        var goldenGoal = false;
+        var twoBalls = false;
+        var firstToSeven = true;
+        var timed = false;
+        var regular = true;
+        //        var bigGoal = false;
+        //        var smallGoal = false;
+        var easy = true;
+        var hard = false;
+
+        // menu buttons
+        var mainMenu = true;
+        var singlePlayerSelect = false;
+        var twoPlayerSelect = false;
+        var instructionsSelect = false;
+        var backButtonClicked = false;
+
+        //for the username function
+
+        var nameBoxClicked = false;
+        
+        var backSpaceContainer;
+        var attempt = 1;
+        var shiftKeyPressed = false;
+        
+
 # Arrays
 
+        //player 1
+        player = {
+            playerXpos: 0,
+            playerYpos: 0,
+            PLAYER_SIZE: 40,
+            playerXspeed: 3.5,
+            playerYspeed: 5,
+        }
+
+        //player 2
+        player2 = {
+            player2Xpos: 0,
+            player2Ypos: 0,
+            PLAYER2_SIZE: 40,
+            player2Xspeed: 3.5,
+            player2Yspeed: 5,
+        }
+        
+        //bot
+        bot = {
+            botXpos: 0,
+            botYpos: 0,
+            BOT_SIZE: 40,
+            botXspeed: 3.5,
+            botYspeed: 5,
+        }
+
+        var balls = [];
+        var name = [
+            ['Naruto'],
+            []
+        ];
+        imgs = [];
+
 # Constants
+
+        //player 1
+        const A_KEY = 65;
+        const D_KEY = 68;
+        const W_KEY = 87;
+        const S_KEY = 83;
+     
+        //player 2
+        const LEFT_KEY = 37;
+        const RIGHT_KEY = 39;
+        const UP_KEY = 38;
+        const DOWN_KEY = 40;
+
+        const SHIFT_KEY = 16;
