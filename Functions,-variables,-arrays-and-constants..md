@@ -175,7 +175,6 @@
         var backButtonClicked = false;
 
         //for the username function
-
         var nameBoxClicked = false;
         var backSpaceContainer;
         var attempt = 1;
