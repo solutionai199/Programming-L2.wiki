@@ -92,7 +92,13 @@
 
 # Variables
 
-          //physics
+        var canvas, ctx;
+        var mousePos = mouseAction(evt);
+        var rect = canvas.getBoundingClientRect();
+        var root = document.documentElement;
+
+
+        //physics
         var gravity = 0.1;
         var gravity2 = 0.1;
         var bounce = 0.6;
@@ -126,20 +132,12 @@
         //controls for players
 
         //player 1
-        const A_KEY = 65;
-        const D_KEY = 68;
-        const W_KEY = 87;
-        const S_KEY = 83;
         var aKeyPressed = false;
         var dKeyPressed = false;
         var wKeyPressed = false;
         var sKeyPressed = false;
 
         //player 2
-        const LEFT_KEY = 37;
-        const RIGHT_KEY = 39;
-        const UP_KEY = 38;
-        const DOWN_KEY = 40;
         var leftKeyPressed = false;
         var rightKeyPressed = false;
         var upKeyPressed = false;
@@ -168,15 +166,11 @@
         var reset = false;
         var resetCount = 50;
         var endGameCount = 110;
-        var balls = [];
         var runOnce = true;
         
         //difficulty and game type
-        var gamemodes = ['First to Seven', 'Golden Goal'];
         var gamemodesCount = 0;
-        var gameVariants = ['Regular', 'Two Balls'];
         var gameVariantsCount = 0;
-        var gameDifficulty = ['Easy', 'Hard'];
         var difficultyCount = 0;
         var buttonTest = false;
 
@@ -186,6 +180,63 @@
         var twoPlayerSelect = false;
         var instructionsSelect = false;
         var backButtonClicked = false;
+
+        //button coordinates
+        let buttonXposLeft = canvas.width / 2.82;
+        let buttonXposRight = canvas.width / 1.574;
+        let buttonYposTop = canvas.height / 2.78;
+        let buttonYposBot = canvas.height / 2.262;
+        let button2YposTop = canvas.height / 2.035;
+        let button2YposBot = canvas.height / 1.742;
+        let button3YposTop = canvas.height / 1.603;
+        let button3YposBot = canvas.height / 1.415;
+
+        //difficulty button coordinates
+        let difficultyLeft = canvas.width / 4.54;
+        let difficultyRight = canvas.width / 4.11;
+        let difficultyTop = canvas.height / 1.771;
+        let difficultyBot = canvas.height / 1.67;
+
+        //gameplay button coordinates
+        let gameplayLeft = canvas.width / 1.735;
+        let gameplayRight = canvas.width / 1.668;
+        let gameplayTop = canvas.height / 1.771;
+        let gameplayBot = canvas.height / 1.67;
+
+        //sqaure buttons coordniates
+        let squareLeft = canvas.width / 2.54;
+        let squareRight = canvas.width / 2.395;
+        let squareTop = canvas.height / 2.14;
+        let sqaureBot = canvas.height / 2;
+        let square2Top = canvas.height / 1.935;
+        let square2Bot = canvas.height / 1.815;
+
+        //back button coordinates
+        let backButtonLeft = canvas.width / (12 * 6);
+        let backButtonRight = canvas.width / 7.2;
+        let backButtonTop = canvas.height / (12 * 2.4);
+        let backButtonBot = canvas.height / 10.65;
+
+        //start button coordinates
+        let startButtonLeft = canvas.width / 2.6;
+        let startButtonRight = canvas.width / 1.72;
+        let startButtonTop = canvas.height / 1.417;
+        let startButtonBot = canvas.height / 1.291;
+
+        //bot movement variables
+        let count = 0;
+        let tempx = JSON.parse(JSON.stringify(Element.x)); //clones objects value to ensure there are no bugs with fundamentals
+        let tempy = JSON.parse(JSON.stringify(Element.y));
+        let tempballYspeed = JSON.parse(JSON.stringify(Element.ballYspeed));
+        let tempballXspeed = JSON.parse(JSON.stringify(Element.ballXspeed));
+
+        //goals coordiantes
+        let goalLeft = canvas.width / (80 * 10);
+        let goalRight = canvas.width / 7.54;
+        let goal2Left = canvas.width / 1.156;
+        let goal2Right = canvas.width / 1;
+        let goalTop = canvas.height / 1.65;
+        let goalBot = canvas.height / 1.159274194;
 
         //prompts 
         var maxLength = 15;
@@ -230,6 +281,11 @@
             []
         ];
         imgs = [];
+        var gamemodes = ['First to Seven', 'Golden Goal'];
+        var gameVariants = ['Regular', 'Two Balls'];
+        var gameDifficulty = ['Easy', 'Hard'];
+        let container = [];
+        let container2 = JSON.parse(JSON.stringify(container));
 
 # Constants
 
@@ -244,5 +300,3 @@
         const RIGHT_KEY = 39;
         const UP_KEY = 38;
         const DOWN_KEY = 40;
-
-        const SHIFT_KEY = 16;
