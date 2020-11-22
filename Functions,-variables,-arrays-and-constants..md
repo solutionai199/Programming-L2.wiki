@@ -92,7 +92,7 @@
 
 # Variables
 
-        //physics
+          //physics
         var gravity = 0.1;
         var gravity2 = 0.1;
         var bounce = 0.6;
@@ -126,12 +126,20 @@
         //controls for players
 
         //player 1
+        const A_KEY = 65;
+        const D_KEY = 68;
+        const W_KEY = 87;
+        const S_KEY = 83;
         var aKeyPressed = false;
         var dKeyPressed = false;
         var wKeyPressed = false;
         var sKeyPressed = false;
 
         //player 2
+        const LEFT_KEY = 37;
+        const RIGHT_KEY = 39;
+        const UP_KEY = 38;
+        const DOWN_KEY = 40;
         var leftKeyPressed = false;
         var rightKeyPressed = false;
         var upKeyPressed = false;
@@ -148,6 +156,7 @@
         var twoPlayer = false;
         var gameFinished = false;
         var startGame = false;
+        var startOfGame = true;
         var count = -1;
         var score1 = 0;
         var score2 = 0;
@@ -159,13 +168,17 @@
         var reset = false;
         var resetCount = 50;
         var endGameCount = 110;
-        var goldenGoal = false;
-        var twoBalls = false;
-        var firstToSeven = true;
-        var timed = false;
-        var regular = true;
-        var easy = true;
-        var hard = false;
+        var balls = [];
+        var runOnce = true;
+        
+        //difficulty and game type
+        var gamemodes = ['First to Seven', 'Golden Goal'];
+        var gamemodesCount = 0;
+        var gameVariants = ['Regular', 'Two Balls'];
+        var gameVariantsCount = 0;
+        var gameDifficulty = ['Easy', 'Hard'];
+        var difficultyCount = 0;
+        var buttonTest = false;
 
         // menu buttons
         var mainMenu = true;
@@ -174,11 +187,13 @@
         var instructionsSelect = false;
         var backButtonClicked = false;
 
-        //for the username function
-        var nameBoxClicked = false;
-        var backSpaceContainer;
-        var attempt = 1;
-        var shiftKeyPressed = false;
+        //prompts 
+        var maxLength = 15;
+        var name = prompt("What is your name?", 'Naruto') //prompt asks for user name
+        while (name.length < 2 || name.length > maxLength || name == 'null') {
+            alert("Please type a valid name"); //if the user types a name that is less than 2 characters or doesn't type anything it will reprompt them 
+            name = prompt("What's your name?");
+        }
         
 # Arrays
 
